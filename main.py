@@ -1,25 +1,22 @@
-import os as _os
+from os import chmod, makedirs
 
-TEXT = (
-    "My Uber driver took a wrong turn at 7:42, spent twenty minutes "
-    "arguing with his GPS, then charged me for the scenic route."
-)
-MAX_LEN = 140
-
-
-def build():
-    line = TEXT.strip()
-    assert 1 <= len(line) <= MAX_LEN, len(line)
-    return line
+PARTS = [
+    "My neighbor Greg locked us both out at 7:58, ",
+    "then spent 40 minutes explaining his 'foolproof' ",
+    "spare-key system to the fire department.",
+]
+OUT = "/output/entry.txt"
+TARGET = "".join(PARTS)
 
 
 def run():
-    line = build()
+    line = TARGET.strip()
+    assert 1 <= len(line) <= 140, len(line)
     try:
-        _os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        makedirs("/output", exist_ok=True)
+        with open(OUT, "w", encoding="utf-8") as handle:
             handle.write(line)
-        _os.chmod("/output/entry.txt", 0o644)
+        chmod(OUT, 0o644)
     except OSError:
         pass
     print(line)
